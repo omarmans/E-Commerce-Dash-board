@@ -1,0 +1,47 @@
+<div class="flex flex-col w-full">
+  <!-- 🔤 INPUT -->
+  @if (type !== "select" && type !== "file") {
+    <input
+      [type]="type"
+      [placeholder]="placeholder"
+      [formControl]="control"
+      class="input"
+    />
+  }
+
+  <!-- 🔽 SELECT -->
+  @if (type === "select") {
+    <select [formControl]="control" class="input">
+      <option value="">{{ placeholder }}</option>
+      @for (opt of options; track opt.value) {
+        <option [value]="opt.value">{{ opt.label }}</option>
+      }
+    </select>
+  }
+
+  <!-- 📁 FILE -->
+  @if (type === "file") {
+    <input type="file" class="input" (change)="onFileChange($event)" />
+  }
+
+  <!-- ❌ ERRORS -->
+  @if (showError) {
+    @if (control.hasError("required")) {
+      <p class="error">This field is required</p>
+    }
+
+    @if (control.hasError("email")) {
+      <p class="error">Invalid email</p>
+    }
+
+    @if (control.hasError("minlength")) {
+      <p class="error">
+        Minimum {{ control.getError("minlength")?.requiredLength }} characters
+      </p>
+    }
+
+    @if (control.hasError("pattern")) {
+      <p class="error">Invalid format</p>
+    }
+  }
+</div>
